@@ -10,11 +10,11 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 header{background:var(--navy);color:white;padding:18px max(16px,calc((100vw - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{font-weight:800;font-size:20px;letter-spacing:.3px}.brand small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing:1.5px}
-main{max-width:1200px;margin:auto;padding:16px}.tabs{display:flex;gap:7px;overflow:auto;padding:10px 0 16px}
+main{max-width:1200px;margin:auto;padding:18px}.tabs{display:flex;gap:7px;overflow:auto;padding:10px 0 16px;position:sticky;top:0;background:var(--bg);z-index:5}.tabs button{cursor:pointer}
 .tabs button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:650}
 .tabs button.active{background:var(--blue);color:white;border-color:var(--blue)}
 .panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 2px 8px #13263b08}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 3px 12px #13263b0a}.shortcut-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.shortcut{min-height:100px;border:1px solid var(--line);background:white;border-radius:16px;padding:16px;text-align:left;color:var(--ink);font:inherit;font-weight:750;box-shadow:0 3px 12px #13263b0a;cursor:pointer}.shortcut span{display:block;font-size:27px;margin-bottom:8px}.shortcut small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
 .metric{font-size:25px;font-weight:800;margin-top:5px}.muted{color:var(--muted);font-size:13px}
 h2{font-size:20px;margin:8px 0 14px}h3{font-size:16px;margin:0 0 10px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:145px;margin-bottom:10px}
@@ -26,7 +26,7 @@ table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;
 .status{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf2f7;font-size:11px;font-weight:700}
 .empty{padding:24px;text-align:center;color:var(--muted)}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
 .designer-preview{border:1px dashed var(--line);border-radius:12px;padding:18px;background:white;margin-top:12px}.doc-brand{display:flex;align-items:center;gap:14px}.doc-brand img{max-width:130px;max-height:80px;object-fit:contain}.notice{background:#fff8e7;border:1px solid #f1dfae;border-radius:10px;padding:12px;color:#70551a;font-size:13px;margin:12px 0}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:12px}.metric{font-size:21px}}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:12px}.metric{font-size:21px}}
 @media(max-width:440px){.grid{grid-template-columns:1fr 1fr}.card{padding:12px}.tabs button{padding:9px 11px}}
 @media print{header,.tabs,.no-print{display:none!important}body{background:white}main{max-width:none;padding:0}.panel{display:none!important}.panel.active{display:block!important}.card{box-shadow:none}}
 </style></head>
@@ -37,7 +37,7 @@ table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;
 <button class="active" data-tab="inicio">Resumen</button><button data-tab="partes">Partes diarios</button><button data-tab="agenda">Agenda</button><button data-tab="clientes">Clientes</button><button data-tab="materiales">Materiales</button><button data-tab="presupuestos">Presupuestos</button><button data-tab="facturas">Facturas</button><button data-tab="economia">Control económico</button><button data-tab="ajustes">Ajustes y copias</button>
 </nav>
 <section id="inicio" class="panel active">
-<h2>Resumen del negocio</h2><div class="grid">
+<div class="sectionhead"><div><h2 style="margin-bottom:4px">Panel principal</h2><div class="muted">Bienvenido a IMS Instalaciones · Gestión diaria</div></div></div><div class="shortcut-grid no-print"><button class="shortcut" onclick="goTab('partes')"><span>🧰</span>Partes diarios<small>Registrar trabajos</small></button><button class="shortcut" onclick="goTab('agenda')"><span>📅</span>Agenda<small>Ver trabajos programados</small></button><button class="shortcut" onclick="goTab('clientes')"><span>👥</span>Clientes<small>Fichas y contactos</small></button><button class="shortcut" onclick="goTab('presupuestos')"><span>📝</span>Presupuestos<small>Crear y consultar</small></button><button class="shortcut" onclick="goTab('facturas')"><span>🧾</span>Facturas<small>Emitir y cobrar</small></button><button class="shortcut" onclick="goTab('materiales')"><span>🔌</span>Materiales<small>Precios habituales</small></button><button class="shortcut" onclick="goTab('economia')"><span>📊</span>Control económico<small>Ingresos y gastos</small></button><button class="shortcut" onclick="goTab('ajustes')"><span>⚙️</span>Ajustes<small>Empresa y copias</small></button></div><h2>Resumen del negocio</h2><div class="grid">
 <div class="card"><div class="muted">Facturado</div><div class="metric" id="mFacturado">0,00 €</div></div>
 <div class="card"><div class="muted">Pendiente de cobro</div><div class="metric" id="mPendiente">0,00 €</div></div>
 <div class="card"><div class="muted">Gastos registrados</div><div class="metric" id="mGastos">0,00 €</div></div>
@@ -95,6 +95,8 @@ table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;
 </main>
 <script>
 const KEY='ims_gestion_v2';
+function goTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.tab)));
 let db=JSON.parse(localStorage.getItem(KEY)||'null')||{clients:[],parts:[],materials:[],presupuestos:[],facturas:[],expenses:[],settings:{}};
 let partLines=[];
 const $=id=>document.getElementById(id), euro=n=>(Number(n)||0).toLocaleString('es-ES',{style:'currency',currency:'EUR'}), today=()=>new Date().toISOString().slice(0,10), uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
